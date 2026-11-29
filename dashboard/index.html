@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Token Radar</h1>
+        <p class="tagline">Pre-token protocols ranked by implied launch value — and exactly how to farm each one.</p>
+      </div>
+    </div>
+    <div class="hero-stats" id="hero-stats" aria-label="Run summary"></div>
+  </div>
+  <section class="picks" id="picks" aria-label="Top picks"></section>
+</header>
+<main>
+  <section class="controls" aria-label="Filters and search">
+    <input id="search" type="search" placeholder="Search protocol, chain…" aria-label="Search protocols">
+    <select id="category" aria-label="Filter by category"></select>
+    <select id="chain" aria-label="Filter by chain"></select>
+    <select id="min-tvl" aria-label="Minimum TVL">
+      <option value="0">Any TVL</option>
+      <option value="10000000">$10M+</option>
+      <option value="50000000">$50M+</option>
+      <option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="watch-only"> Watchlist only</label>
+    <span id="count" class="count" role="status"></span>
+  </section>
+  <section id="board" class="board" aria-label="Ranked board"></section>
+  <section class="live" id="live" aria-label="Live market view"></section>
+  <section class="about" id="about" aria-label="About the model"></section>
+</main>
+<footer class="foot">Token Radar · model <span id="mver"></span> · static page, no network · implied value is this radar's own estimate, never a prediction that a token comes.</footer>
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" id="detail"></div>
+</div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
